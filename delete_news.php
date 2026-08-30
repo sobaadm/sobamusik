@@ -1,0 +1,1 @@
+<?php require_once '../config.php'; require_admin(); verify_csrf();db()->prepare("DELETE FROM news WHERE id=?")->execute([(int)$_POST['id']]);redirect('index.php');

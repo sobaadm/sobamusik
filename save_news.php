@@ -1,0 +1,1 @@
+<?php require_once '../config.php'; require_admin(); verify_csrf(); $q=db()->prepare("INSERT INTO news(title,excerpt,content) VALUES(?,?,?)");$q->execute([trim($_POST['title']),trim($_POST['excerpt']),trim($_POST['content'])]);redirect('index.php');

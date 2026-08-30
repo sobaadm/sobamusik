@@ -1,0 +1,1 @@
+<?php require_once '../config.php'; require_admin(); verify_csrf(); $q=db()->prepare("SELECT mp3 FROM songs WHERE id=?");$q->execute([(int)$_POST['id']]);$s=$q->fetch();if($s){@unlink(UPLOAD_DIR.$s['mp3']);db()->prepare("DELETE FROM songs WHERE id=?")->execute([(int)$_POST['id']]);}redirect('index.php');
